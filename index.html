@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互動式自我探索：人生三部曲</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .input-field {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            background: white;
+            border-color: #6366f1;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        #notification {
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+    </style>
+</head>
+<body class="py-12 px-4 md:px-8 pb-32">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">自我探索：人生三部曲</h1>
+            <p class="text-gray-600 text-lg">填寫你的想法，完成後一鍵導出完整問題與答案給 AI 分析</p>
+            <div class="w-24 h-1 bg-indigo-500 mx-auto mt-6 rounded-full"></div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Section 1: Values -->
+            <section class="glass-card rounded-3xl p-8 shadow-xl">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-600 mr-4">
+                        <i class="fas fa-compass text-2xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">價值觀</h2>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">1. 你有尊敬的人嗎？他是誰？為什麼尊敬他？為什麼崇拜他？喜歡他什麼地方？</label>
+                        <textarea data-category="價值觀" data-q="你有尊敬的人嗎？他是誰？為什麼尊敬他？為什麼崇拜他？喜歡他什麼地方？" class="input-field w-full rounded-xl p-3 text-gray-600" rows="3" placeholder="請回答..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">2. 青春期或人生活躍時期，影響最重大的事是什麼？</label>
+                        <textarea data-category="價值觀" data-q="青春期或人生活躍時期，影響最重大的事是什麼？" class="input-field w-full rounded-xl p-3 text-gray-600" rows="3" placeholder="請回答..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">3. 你覺得社會有什麼不足或需要改善的地方？</label>
+                        <textarea data-category="價值觀" data-q="你覺得社會有什麼不足或需要改善的地方？" class="input-field w-full rounded-xl p-3 text-gray-600" rows="3" placeholder="請回答..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">4. 在朋友眼中，你是一個看中什麼東西的人？</label>
+                        <textarea data-category="價值觀" data-q="在朋友眼中，你是一個看中什麼東西的人？" class="input-field w-full rounded-xl p-3 text-gray-600" rows="3" placeholder="請回答..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">5. 如果別人需要你的建議，你會給什麼建議？或者，你不希望朋友給你什麼樣的建議？</label>
+                        <textarea data-category="價值觀" data-q="如果別人需要你的建議，你會給什麼建議？或者，你不希望朋友給你什麼樣的建議？" class="input-field w-full rounded-xl p-3 text-gray-600" rows="3" placeholder="請回答..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Abilities -->
+            <section class="glass-card rounded-3xl p-8 shadow-xl">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-600 mr-4">
+                        <i class="fas fa-bolt text-2xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">能力說明書</h2>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">1. 目前人生最充實的經歷是什麼？</label>
+                        <textarea data-category="能力說明書" data-q="目前人生最充實的經歷是什麼？" class="input-field w-full rounded-xl p-3 text-gray-600" rows="3" placeholder="請回答..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">2. 最近一次對別人不耐煩是因為什麼？</label>
+                        <textarea data-category="能力說明書" data-q="最近一次對別人不耐煩是因為什麼？" class="input-field w-full rounded-xl p-3 text-gray-600" rows="3" placeholder="請回答..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">3. 問身邊的人，他們認為你擅長什麼？</label>
+                        <textarea data-category="能力說明書" data-q="問身邊的人，他們認為你擅長什麼？" class="input-field w-full rounded-xl p-3 text-gray-600" rows="3" placeholder="請回答..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">4. 如果放棄現在的工作，你會想做什麼？</label>
+                        <textarea data-category="能力說明書" data-q="如果放棄現在的工作，你會想做什麼？" class="input-field w-full rounded-xl p-3 text-gray-600" rows="3" placeholder="請回答..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">5. 到目前為止，你覺得自己成功的事情是什麼？</label>
+                        <textarea data-category="能力說明書" data-q="到目前為止，你覺得自己成功的事情是什麼？" class="input-field w-full rounded-xl p-3 text-gray-600" rows="3" placeholder="請回答..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Dreams -->
+            <section class="glass-card rounded-3xl p-8 shadow-xl">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 bg-rose-100 rounded-2xl flex items-center justify-center text-rose-600 mr-4">
+                        <i class="fas fa-rocket text-2xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">夢想與理想</h2>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">1. 有什麼事情是即使花錢也願意去學的？</label>
+                        <textarea data-category="夢想與理想" data-q="有什麼事情是即使花錢也願意去學的？" class="input-field w-full rounded-xl p-3 text-gray-600" rows="3" placeholder="請回答..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">2. 你的書架上主要是哪些類型的書？</label>
+                        <textarea data-category="夢夢想與理想想" data-q="你的書架上主要是哪些類型的書？" class="input-field w-full rounded-xl p-3 text-gray-600" rows="3" placeholder="請回答..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">3. 有沒有什麼內容曾經給你很大的幫助？</label>
+                        <textarea data-category="夢想與理想" data-q="有沒有什麼內容曾經給你很大的幫助？" class="input-field w-full rounded-xl p-3 text-gray-600" rows="3" placeholder="請回答..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">4. 你有想要感謝的人或事嗎？</label>
+                        <textarea data-category="夢想與理想" data-q="你有想要感謝的人或事嗎？" class="input-field w-full rounded-xl p-3 text-gray-600" rows="3" placeholder="請回答..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">5. 你對這個世界有什麼不滿嗎？</label>
+                        <textarea data-category="夢想與理想" data-q="你對這個世界有什麼不滿嗎？" class="input-field w-full rounded-xl p-3 text-gray-600" rows="3" placeholder="請回答..."></textarea>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sticky Footer Action -->
+        <div class="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-white via-white/90 to-transparent flex justify-center items-center z-50">
+            <button onclick="exportToAI()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-full shadow-2xl flex items-center gap-3 transform transition hover:scale-105 active:scale-95 font-bold text-lg">
+                <i class="fas fa-magic"></i> 一鍵複製 AI 分析提問語
+            </button>
+        </div>
+
+        <!-- Notification -->
+        <div id="notification" class="fixed top-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-full opacity-0 pointer-events-none z-[60] shadow-xl">
+            已複製完整問答，快去貼給 AI 吧！
+        </div>
+
+        <footer class="mt-20 text-center text-gray-500 text-sm">
+            <p>© 2026 深度自我探索 · 你的回答僅只會儲存於瀏覽器中</p>
+        </footer>
+    </div>
+
+    <script>
+        const textareas = document.querySelectorAll('textarea');
+        
+        window.onload = () => {
+            textareas.forEach((el, index) => {
+                const saved = localStorage.getItem(`self_explore_full_q_${index}`);
+                if (saved) el.value = saved;
+            });
+        };
+
+        textareas.forEach((el, index) => {
+            el.addEventListener('input', () => {
+                localStorage.setItem(`self_explore_full_q_${index}`, el.value);
+            });
+        });
+
+        function exportToAI() {
+            let output = "這是我進行自我探索的完整問答內容。請根據這些細節，幫我進行深度分析，挖掘我的核心價值觀、潛在優勢特質與行為模式，並針對我未來的人生成長或職涯規劃提供 3 個具體的行動建議。\n\n---\n";
+            
+            let lastCat = "";
+            textareas.forEach(el => {
+                const cat = el.getAttribute('data-category');
+                const q = el.getAttribute('data-q');
+                const a = el.value.trim() || "(未填寫)";
+                
+                if (cat !== lastCat) {
+                    output += `\n【${cat}】\n`;
+                    lastCat = cat;
+                }
+                output += `問：${q}\n答：${a}\n\n`;
+            });
+
+            const textArea = document.createElement("textarea");
+            textArea.value = output;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showNotification();
+            } catch (err) {
+                console.error('無法複製', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showNotification() {
+            const note = document.getElementById('notification');
+            note.style.opacity = '1';
+            note.style.transform = 'translate(-50%, 20px)';
+            setTimeout(() => {
+                note.style.opacity = '0';
+                note.style.transform = 'translate(-50%, 0px)';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
